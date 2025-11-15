@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Treatment Plan Tool</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --secondary: #f8f9fa;
+            --text: #333;
+            --border: #ddd;
+            --success: #28a745;
+            --white: #fff;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--primary-dark);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-section, .preview-section {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 25px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+        
+        h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .payment-options {
+            margin-top: 20px;
+        }
+        
+        .payment-option {
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .payment-option:hover {
+            background-color: #f0f7ff;
+            border-color: var(--primary);
+        }
+        
+        .payment-option.selected {
+            background-color: #e3f2fd;
+            border-color: var(--primary);
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .preview-container {
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 20px;
+            min-height: 400px;
+            background-color: #f9f9f9;
+        }
+        
+        .preview-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+        }
+        
+        .preview-logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .patient-info {
+            margin-bottom: 20px;
+        }
+        
+        .treatment-details {
+            margin-bottom: 20px;
+        }
+        
+        .payment-summary {
+            margin-bottom: 20px;
+        }
+        
+        .payment-plan {
+            margin-bottom: 20px;
+        }
+        
+        .signature-area {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border);
+        }
+        
+        .signature-line {
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+            padding-top: 5px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        
+        .tab-container {
+            margin-bottom: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .tab-content {
+            padding: 20px 0;
+        }
+        
+        .tab-pane {
+            display: none;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+        
+        .financing-options {
+            margin-top: 15px;
+        }
+        
+        .financing-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .financing-option input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Dental<span>Care</span> Practice</div>
+                <div class="actions">
+                    <button class="btn" id="saveBtn">Save Form</button>
+                    <button class="btn" id="previewPdfBtn">Preview PDF</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1>Dental Treatment Plan Tool</h1>
+        
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Treatment Plan Form</h2>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="patient-info">Patient Info</div>
+                        <div class="tab" data-tab="treatment-details">Treatment Details</div>
+                        <div class="tab" data-tab="payment-options">Payment Options</div>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="patient-info-tab">
+                            <div class="form-group">
+                                <label for="patientName">Patient Name</label>
+                                <input type="text" id="patientName" placeholder="Enter patient's full name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="patientEmail">Patient Email</label>
+                                <input type="email" id="patientEmail" placeholder="Enter patient's email address">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="appointmentDate">Date</label>
+                                <input type="date" id="appointmentDate">
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="treatment-details-tab">
+                            <div class="form-group">
+                                <label for="treatmentDescription">Description of Treatment</label>
+                                <textarea id="treatmentDescription" placeholder="Describe the treatment plan in detail"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="totalFee">Total Fee ($)</label>
+                                <input type="number" id="totalFee" min="0" step="0.01" placeholder="0.00">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="insuranceSavings">Insurance Savings Amount ($)</label>
+                                <input type="number" id="insuranceSavings" min="0" step="0.01" placeholder="0.00">
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="payment-options-tab">
+                            <div class="form-group">
+                                <label>Payment Options</label>
+                                <div class="payment-options">
+                                    <div class="payment-option" data-option="prepayment">
+                                        <strong>5% Pre-payment Savings</strong>
+                                        <p>Pay upfront and save 5% on your portion</p>
+                                    </div>
+                                    
+                                    <div class="payment-option" data-option="two-payment">
+                                        <strong>2-Payment Split</strong>
+                                        <p>Split your payment into two equal installments</p>
+                                    </div>
+                                    
+                                    <div class="payment-option" data-option="monthly">
+                                        <strong>Monthly Payment Plan</strong>
+                                        <p>Finance your treatment with monthly payments</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="financing-options hidden" id="financingOptions">
+                                <div class="form-group">
+                                    <label>Select Financing Provider</label>
+                                    <div class="financing-option">
+                                        <input type="radio" id="cherry" name="financing" value="Cherry">
+                                        <label for="cherry">Cherry Financing</label>
+                                    </div>
+                                    <div class="financing-option">
+                                        <input type="radio" id="sunbit" name="financing" value="Sunbit">
+                                        <label for="sunbit">Sunbit</label>
+                                    </div>
+                                    <div class="financing-option">
+                                        <input type="radio" id="carecredit" name="financing" value="CareCredit">
+                                        <label for="carecredit">CareCredit</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button class="btn btn-secondary" id="prevTabBtn">Previous</button>
+                    <button class="btn" id="nextTabBtn">Next</button>
+                    <button class="btn" id="calculateBtn" style="margin-left: auto;">Calculate</button>
+                </div>
+                
+                <div class="actions">
+                    <button class="btn" id="generatePdfBtn">Generate PDF</button>
+                    <button class="btn" id="sendEmailBtn">Send to Patient</button>
+                </div>
+                
+                <div id="successMessage" class="success-message hidden">
+                    Form submitted successfully! The treatment plan has been sent to the patient.
+                </div>
+            </div>
+            
+            <div class="preview-section">
+                <h2>Treatment Plan Preview</h2>
+                
+                <div class="preview-container" id="previewContent">
+                    <div class="preview-header">
+                        <div class="preview-logo">Dental<span>Care</span> Practice</div>
+                        <div>123 Healthy Street, Smile City, SC 12345</div>
+                        <div>Phone: (555) 123-4567 | Email: info@dentalcarepractice.com</div>
+                    </div>
+                    
+                    <div class="patient-info">
+                        <h3>Patient Information</h3>
+                        <p><strong>Name:</strong> <span id="previewPatientName">-</span></p>
+                        <p><strong>Date:</strong> <span id="previewDate">-</span></p>
+                    </div>
+                    
+                    <div class="treatment-details">
+                        <h3>Treatment Plan</h3>
+                        <p id="previewTreatmentDescription">-</p>
+                    </div>
+                    
+                    <div class="payment-summary">
+                        <h3>Payment Summary</h3>
+                        <p><strong>Total Fee:</strong> $<span id="previewTotalFee">0.00</span></p>
+                        <p><strong>Insurance Savings:</strong> $<span id="previewInsuranceSavings">0.00</span></p>
+                        <p><strong>Patient Portion:</strong> $<span id="previewPatientPortion">0.00</span></p>
+                    </div>
+                    
+                    <div class="payment-plan">
+                        <h3>Selected Payment Plan</h3>
+                        <p id="previewPaymentPlan">-</p>
+                    </div>
+                    
+                    <div class="signature-area">
+                        <p>I acknowledge that I have reviewed and understand this treatment plan and associated costs.</p>
+                        
+                        <div class="signature-line">
+                            <p>Patient Signature: _________________________</p>
+                            <p>Date: _________________________</p>
+                        </div>
+                        
+                        <div class="signature-line">
+                            <p>Dentist Signature: _________________________</p>
+                            <p>Date: _________________________</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Dental Treatment Plan Tool &copy; 2023 DentalCare Practice. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab navigation
+        const tabs = document.querySelectorAll('.tab');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+        const prevTabBtn = document.getElementById('prevTabBtn');
+        const nextTabBtn = document.getElementById('nextTabBtn');
+        
+        let currentTab = 0;
+        
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                setActiveTab(index);
+            });
+        });
+        
+        prevTabBtn.addEventListener('click', () => {
+            if (currentTab > 0) {
+                setActiveTab(currentTab - 1);
+            }
+        });
+        
+        nextTabBtn.addEventListener('click', () => {
+            if (currentTab < tabs.length - 1) {
+                setActiveTab(currentTab + 1);
+            }
+        });
+        
+        function setActiveTab(index) {
+            // Remove active class from all tabs and panes
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabPanes.forEach(pane => pane.classList.remove('active'));
+            
+            // Add active class to current tab and pane
+            tabs[index].classList.add('active');
+            tabPanes[index].classList.add('active');
+            
+            currentTab = index;
+            
+            // Update button visibility
+            prevTabBtn.style.display = currentTab === 0 ? 'none' : 'inline-block';
+            nextTabBtn.textContent = currentTab === tabs.length - 1 ? 'Finish' : 'Next';
+        }
+        
+        // Payment option selection
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const financingOptions = document.getElementById('financingOptions');
+        
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+                
+                // Show financing options if monthly plan is selected
+                if (option.dataset.option === 'monthly') {
+                    financingOptions.classList.remove('hidden');
+                } else {
+                    financingOptions.classList.add('hidden');
+                }
+                
+                updatePreview();
+            });
+        });
+        
+        // Form inputs for live preview
+        const formInputs = [
+            'patientName', 'patientEmail', 'appointmentDate', 
+            'treatmentDescription', 'totalFee', 'insuranceSavings'
+        ];
+        
+        formInputs.forEach(inputId => {
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.addEventListener('input', updatePreview);
+            }
+        });
+        
+        // Calculate button
+        const calculateBtn = document.getElementById('calculateBtn');
+        calculateBtn.addEventListener('click', calculatePatientPortion);
+        
+        function calculatePatientPortion() {
+            const totalFee = parseFloat(document.getElementById('totalFee').value) || 0;
+            const insuranceSavings = parseFloat(document.getElementById('insuranceSavings').value) || 0;
+            
+            const patientPortion = totalFee - insuranceSavings;
+            
+            // Update preview
+            document.getElementById('previewPatientPortion').textContent = patientPortion.toFixed(2);
+            
+            // Update payment plan details based on selection
+            updatePaymentPlanDetails(patientPortion);
+        }
+        
+        function updatePaymentPlanDetails(patientPortion) {
+            const selectedOption = document.querySelector('.payment-option.selected');
+            let paymentPlanText = '';
+            
+            if (selectedOption) {
+                const optionType = selectedOption.dataset.option;
+                
+                switch(optionType) {
+                    case 'prepayment':
+                        const prepaymentAmount = patientPortion * 0.95;
+                        paymentPlanText = `5% Pre-payment Savings: Pay $${prepaymentAmount.toFixed(2)} upfront (save $${(patientPortion * 0.05).toFixed(2)})`;
+                        break;
+                    case 'two-payment':
+                        const splitAmount = patientPortion / 2;
+                        paymentPlanText = `2-Payment Split: Two payments of $${splitAmount.toFixed(2)} each`;
+                        break;
+                    case 'monthly':
+                        const financingOption = document.querySelector('input[name="financing"]:checked');
+                        const provider = financingOption ? financingOption.value : 'selected provider';
+                        paymentPlanText = `Monthly Payment Plan: Finance through ${provider}`;
+                        break;
+                }
+            }
+            
+            document.getElementById('previewPaymentPlan').textContent = paymentPlanText;
+        }
+        
+        function updatePreview() {
+            // Update patient info
+            document.getElementById('previewPatientName').textContent = 
+                document.getElementById('patientName').value || '-';
+            document.getElementById('previewDate').textContent = 
+                document.getElementById('appointmentDate').value || '-';
+            
+            // Update treatment details
+            document.getElementById('previewTreatmentDescription').textContent = 
+                document.getElementById('treatmentDescription').value || '-';
+            
+            // Update payment summary
+            document.getElementById('previewTotalFee').textContent = 
+                (parseFloat(document.getElementById('totalFee').value) || 0).toFixed(2);
+            document.getElementById('previewInsuranceSavings').textContent = 
+                (parseFloat(document.getElementById('insuranceSavings').value) || 0).toFixed(2);
+            
+            // Recalculate patient portion
+            calculatePatientPortion();
+        }
+        
+        // Form submission and actions
+        const generatePdfBtn = document.getElementById('generatePdfBtn');
+        const sendEmailBtn = document.getElementById('sendEmailBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const previewPdfBtn = document.getElementById('previewPdfBtn');
+        const successMessage = document.getElementById('successMessage');
+        
+        generatePdfBtn.addEventListener('click', () => {
+            alert('PDF generation would be implemented with a PDF library in a real application');
+        });
+        
+        sendEmailBtn.addEventListener('click', () => {
+            const patientEmail = document.getElementById('patientEmail').value;
+            if (!patientEmail) {
+                alert('Please enter patient email address');
+                return;
+            }
+            
+            // Show success message
+            successMessage.classList.remove('hidden');
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 5000);
+        });
+        
+        saveBtn.addEventListener('click', () => {
+            alert('Form saved successfully!');
+        });
+        
+        previewPdfBtn.addEventListener('click', () => {
+            alert('PDF preview would open in a new window in a real application');
+        });
+        
+        // Initialize the form
+        setActiveTab(0);
+        updatePreview();
+    </script>
+</body>
+</html>
